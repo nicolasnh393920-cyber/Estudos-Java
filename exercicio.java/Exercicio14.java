@@ -8,7 +8,7 @@ Conceitos: Entrada com Scanner, operador módulo (%) e condições if/else.
 
 import java.util.Scanner;
 
-public class Exercicio11 {
+public class Exercicio14 {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Digite um número inteiro: ");
@@ -17,7 +17,7 @@ public class Exercicio11 {
 
         String paridade = (numero % 2 == 0) ? "PAR" : "ÍMPAR";
         // Verifica se é positivo, negativo ou zero
-        
+
         String sinal;
         if (numero > 0) {
             sinal = "POSITIVO";
