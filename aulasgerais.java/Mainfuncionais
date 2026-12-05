@@ -1,0 +1,40 @@
+/*
+Aula: Dominando Interfaces e Lambda em Java - Interfaces Funcionais
+LISTAGEM DE USUÁRIOS COM FUNCTION, LAMBDA E METHOD REFERENCE
+
+Considere:
+Parte A - Criar um Record User(String name, int age) e uma lista imutável de usuários com List.of().
+Parte B - Criar o método printStringValue() recebendo uma Interface Funcional Function<User, String> (callback) e a lista de usuários.
+Parte C - Utilizar Expressões Lambda (u -> ...) e Method Reference (Record::toString) junto com forEach() para transformar e imprimir cada objeto da lista.
+
+LÓGICA APLICADA:
+// Uma Interface Funcional (como Function<T, R>) possui apenas um método abstrato (apply), permitindo passar comportamentos como parâmetro usando Lambdas ou Method References.
+// O método printStringValue() não sabe qual dado do User será impresso; ele apenas executa callback.apply(u) para cada item da lista.
+*/
+
+import java.util.List;
+import java.util.function.Function;
+
+record User(String name, int age) {
+}
+
+public class Mainfuncionais {
+    public static void main(String[] args) {
+        List<User> users = List.of(
+            new User("Maria", 21),
+            new User("João", 32),
+            new User("Eduardo", 40),
+            new User("Ana", 19)
+        );
+
+        System.out.println("=== Usando Method Reference (Record::toString) ===");
+        printStringValue(Record::toString, users);
+
+        System.out.println("\n=== Usando Expressão Lambda (u -> u.name()) ===");
+        printStringValue(u -> u.name(), users);
+    }
+
+    private static void printStringValue(Function<User, String> callback, List<User> users) {
+        users.forEach(u -> System.out.println(callback.apply(u)));
+    }
+}
