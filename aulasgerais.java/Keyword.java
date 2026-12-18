@@ -37,7 +37,7 @@ class Utilitario {
     }
 }
 
-public class MainKeywords {
+public class Keyword {
     public static void main(String[] args) {
         var client1 = new ClientKeyword();
         client1.setName("João");
